@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตารางการแข่งขัน | งานมหกรรมความสามารถทางศิลปกรรม วิชาการ และเทคโนโลยีของนักเรียน 2569</title>
+<style>
+  :root{
+    --navy:#1b3a6b;
+    --navy-dark:#122a4e;
+    --gold:#c8a24a;
+    --bg:#eef1f6;
+    --card:#ffffff;
+    --line:#dde3ec;
+    --text:#26314a;
+    --muted:#6b7690;
+    --green:#1e8a5f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Sarabun','Noto Sans Thai',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+  }
+  /* ---------- header ---------- */
+  .banner{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-dark) 100%);
+    color:#fff;
+    padding:28px 20px 22px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .banner::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 40px);
+    pointer-events:none;
+  }
+  .banner .eyebrow{
+    font-size:12px;
+    letter-spacing:.12em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .banner h1{
+    margin:0;
+    font-size:clamp(18px,3vw,26px);
+    font-weight:700;
+    line-height:1.4;
+  }
+  .banner p{
+    margin:8px 0 0;
+    font-size:14px;
+    color:#cdd9ee;
+  }
+  nav.mainmenu{
+    background:var(--navy-dark);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:2px;
+    padding:0 8px;
+  }
+  nav.mainmenu a{
+    color:#dbe4f5;
+    text-decoration:none;
+    font-size:13.5px;
+    padding:12px 16px;
+    display:inline-block;
+    border-bottom:3px solid transparent;
+    transition:.15s;
+  }
+  nav.mainmenu a.active{
+    color:#fff;
+    border-bottom-color:var(--gold);
+    font-weight:600;
+  }
+  nav.mainmenu a:hover{ background:rgba(255,255,255,.06); }
+
+  .breadcrumb{
+    max-width:1100px;
+    margin:14px auto 0;
+    padding:0 20px;
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .breadcrumb a{ color:var(--navy); text-decoration:none; }
+
+  .pagehead{
+    max-width:1100px;
+    margin:8px auto 0;
+    padding:0 20px;
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .pagehead h2{
+    font-size:20px;
+    margin:6px 0;
+    color:var(--navy-dark);
+    border-left:5px solid var(--gold);
+    padding-left:10px;
+  }
+  .toolbar{ display:flex; gap:8px; flex-wrap:wrap; }
+  .btn{
+    border:1px solid var(--navy);
+    background:#fff;
+    color:var(--navy);
+    padding:8px 14px;
+    border-radius:6px;
+    font-size:13.5px;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    text-decoration:none;
+  }
+  .btn:hover{ background:var(--navy); color:#fff; }
+  .btn.primary{ background:var(--navy); color:#fff; }
+  .btn.primary:hover{ background:var(--navy-dark); }
+  input.search{
+    padding:8px 12px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    font-size:13.5px;
+    min-width:220px;
+    font-family:inherit;
+  }
+
+  .wrap{ max-width:1100px; margin:0 auto; padding:14px 20px 60px; }
+
+  .summarybar{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin:10px 0 18px;
+  }
+  .stat{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px 16px;
+    font-size:13px;
+    color:var(--muted);
+    flex:1 1 140px;
+    text-align:center;
+  }
+  .stat b{ display:block; font-size:20px; color:var(--navy-dark); font-weight:700; }
+
+  .category{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    margin-bottom:18px;
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(20,30,60,.04);
+  }
+  .category-head{
+    background:#f3f6fb;
+    border-bottom:1px solid var(--line);
+    padding:12px 16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .category-head .badge{
+    background:var(--navy);
+    color:#fff;
+    font-size:12px;
+    border-radius:999px;
+    padding:3px 10px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .category-head h3{
+    margin:0;
+    font-size:15.5px;
+    color:var(--navy-dark);
+    flex:1;
+  }
+  .category-head .chevron{
+    color:var(--muted);
+    transition:transform .2s;
+    font-size:12px;
+  }
+  .category.collapsed .chevron{ transform:rotate(-90deg); }
+  .category.collapsed .tablewrap{ display:none; }
+
+  .tablewrap{ overflow-x:auto; }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+  }
+  thead th{
+    background:#fbfcfe;
+    color:var(--muted);
+    font-weight:600;
+    text-align:left;
+    padding:10px 12px;
+    border-bottom:2px solid var(--line);
+    white-space:nowrap;
+  }
+  tbody td{
+    padding:10px 12px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  tbody tr:last-child td{ border-bottom:none; }
+  tbody tr:hover{ background:#f7f9fd; }
+  td.num{ color:var(--muted); width:34px; }
+  td.event .level{
+    display:inline-block;
+    margin-top:3px;
+    font-size:12px;
+    color:#fff;
+    background:var(--navy);
+    padding:1px 8px;
+    border-radius:999px;
+  }
+  td.when{ white-space:nowrap; }
+  td.when .date{ font-weight:600; }
+  td.when .time{ display:block; color:var(--muted); font-size:12.5px; }
+  td.place{ color:var(--text); min-width:180px; }
+  td.teams{ text-align:center; white-space:nowrap; }
+  .teamchip{
+    display:inline-block;
+    background:#eaf3ee;
+    color:var(--green);
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:999px;
+    font-size:12.5px;
+  }
+
+  footer{
+    background:var(--navy-dark);
+    color:#c3cee6;
+    text-align:center;
+    font-size:12.5px;
+    padding:22px 16px;
+    margin-top:20px;
+  }
+  footer .stats{ margin-bottom:8px; }
+  footer .stats span{ margin:0 10px; }
+  footer .stats b{ color:#fff; }
+
+  @media (max-width:640px){
+    .pagehead{ flex-direction:column; align-items:flex-start; }
+    thead th:nth-child(4), tbody td:nth-child(4){ display:none; } /* hide "place" column label duplication if too tight */
+  }
+
+  @media print{
+    nav.mainmenu, .toolbar, .breadcrumb, footer{ display:none; }
+    .category{ break-inside:avoid; box-shadow:none; }
+    body{ background:#fff; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="banner">
+    <div class="eyebrow">กลุ่มโรงเรียนโนนสมบูรณ์นาสวรรค์คำนาดี · ปีการศึกษา 2569</div>
+    <h1>งานมหกรรมความสามารถทางศิลปกรรม วิชาการ และเทคโนโลยีของนักเรียน</h1>
+    <p>ระหว่างวันที่ 3 – 4 กันยายน 2569 ณ โรงเรียนบ้านนาสวรรค์</p>
+  </div>
+
+  <nav class="mainmenu">
+    <a href="#">หน้าแรก</a>
+    <a href="#">เกณฑ์การแข่งขัน</a>
+    <a href="#" class="active">ตารางการแข่งขัน</a>
+    <a href="#">ทีมแข่งขัน</a>
+    <a href="#">กรรมการตัดสิน</a>
+    <a href="#">ประกาศผล</a>
+    <a href="#">เกียรติบัตร</a>
+  </nav>
+
+  <div class="breadcrumb">
+    <a href="#">หน้าแรก</a> &nbsp;/&nbsp; ตารางการแข่งขัน
+  </div>
+
+  <div class="pagehead">
+    <h2>ตารางการแข่งขัน</h2>
+    <div class="toolbar">
+      <input id="searchBox" class="search" type="text" placeholder="ค้นหารายการแข่งขัน / สถานที่ / หมวดหมู่...">
+      <button class="btn" id="expandAllBtn" type="button">ขยายทั้งหมด</button>
+      <button class="btn primary" onclick="window.print()" type="button">🖶 พิมพ์ตาราง</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="summarybar" id="summaryBar"></div>
+    <div id="categories"></div>
+  </div>
+
+  <footer>
+    <div class="stats">
+      <span>วันนี้ <b>4</b></span>
+      <span>7 วันนี้ <b>7,614</b></span>
+      <span>เดือนนี้ <b>9,911</b></span>
+      <span>ทั้งหมด <b>9,911</b></span>
+    </div>
+    © 2026 ระบบบริหารงานมหกรรมความสามารถทางศิลปกรรม วิชาการ และเทคโนโลยีของนักเรียน<br>
+    กลุ่มโรงเรียนโนนสมบูรณ์นาสวรรค์คำนาดี
+  </footer>
+
+<script>
+const DATA = [
+{c:"ภาษาไทย",n:1,e:"คัดลายมือสื่อภาษาไทย",lv:"ป.1-ป.3",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 2 ชั้นบน (ห้องเรียน ป.4/1)",tm:9},
+{c:"ภาษาไทย",n:2,e:"คัดลายมือสื่อภาษาไทย",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 2 ชั้นบน (ห้องเรียน ป.4/1)",tm:6},
+{c:"ภาษาไทย",n:3,e:"เรียงร้อยถ้อยความ (การเขียนเรื่องจากภาพ)",lv:"ป.1-ป.3",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 2 ชั้นบน (ห้องเรียน ป.4/2)",tm:7},
+{c:"ภาษาไทย",n:4,e:"เรียงร้อยถ้อยความ (การเขียนเรียงความ)",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 2 ชั้นบน (ห้องเรียน ป.4/2)",tm:3},
+{c:"ภาษาไทย",n:5,e:"สืบครรลองท่องจำบทอาขยาน",lv:"ป.1-ป.3",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 2 ชั้นบน (ห้องเรียน ป.6/1)",tm:7},
+{c:"ภาษาไทย",n:6,e:"สืบครรลองท่องจำบทอาขยาน",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 2 ชั้นบน (ห้องเรียน ป.6/1)",tm:5},
+{c:"ภาษาไทย",n:7,e:"กวีเยาวชนคนรุ่นใหม่ (กลอนสี่ (๔ บท))",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 2 ชั้นบน (ห้องเรียน ป.4/1)",tm:4},
+{c:"ภาษาไทย",n:8,e:"เสนาะสารอ่านทำนองเสนาะ",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 2 ชั้นบน (ห้องเรียน ป.6/1)",tm:2},
+{c:"ภาษาไทย",n:9,e:"ต่อคำศัพท์ภาษาไทย (คำคมเดิม)",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 2 ชั้นบน (ห้องเรียน ป.5/2)",tm:6},
+{c:"ภาษาไทย",n:10,e:"เสนาะสารอ่านทำนองเสนาะ",lv:"ป.1-ป.3",d:"3 ก.ย. 2569",t:"13:00 - 16:00 น.",p:"อาคาร 2 ชั้นบน (ห้องเรียน ป.6/1)",tm:4},
+
+{c:"คณิตศาสตร์",n:1,e:"การแข่งขันอัจฉริยภาพทางคณิตศาสตร์",lv:"ป.1-ป.3",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นบน (ห้องเรียน ป.3/2)",tm:6},
+{c:"คณิตศาสตร์",n:2,e:"การแข่งขันอัจฉริยภาพทางคณิตศาสตร์",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นบน (ห้องเรียน ป.3/2)",tm:6},
+{c:"คณิตศาสตร์",n:4,e:"การแข่งขันคิดเลขเร็ว",lv:"ป.1-ป.3",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นบน (ห้องเรียน ป.3/1)",tm:6},
+{c:"คณิตศาสตร์",n:5,e:"การแข่งขันคิดเลขเร็ว",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นบน (ห้องเรียน ป.3/1)",tm:7},
+{c:"คณิตศาสตร์",n:6,e:"การแข่งขันต่อสมการคณิตศาสตร์ (เอแม็ท)",lv:"ป.1-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นบน (ห้องเรียน ป.2/2)",tm:6},
+{c:"คณิตศาสตร์",n:7,e:"การแข่งขันซูโดกุ",lv:"ป.1-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นบน (ห้องเรียน ป.2/1)",tm:6},
+{c:"คณิตศาสตร์",n:8,e:"การแข่งขันเวทคณิต",lv:"ป.1-ป.3",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นบน (ห้องเรียน ป.3/2)",tm:3},
+{c:"คณิตศาสตร์",n:9,e:"การแข่งขันเวทคณิต",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นบน (ห้องเรียน ป.3/2)",tm:5},
+
+{c:"วิทยาศาสตร์และเทคโนโลยี (วิทยาศาสตร์)",n:1,e:"การแข่งขันอัจฉริยภาพทางวิทยาศาสตร์",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 1 ชั้นบน (ห้องเรียน ป.5/1)",tm:7},
+{c:"วิทยาศาสตร์และเทคโนโลยี (วิทยาศาสตร์)",n:2,e:"การประกวดโครงงานวิทยาศาสตร์ ประเภททดลอง",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคารหลังห้องประชุมวิถีพุทธ",tm:2},
+{c:"วิทยาศาสตร์และเทคโนโลยี (วิทยาศาสตร์)",n:3,e:"การประกวดโครงงานวิทยาศาสตร์ ประเภทสิ่งประดิษฐ์",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคารหลังห้องประชุมวิถีพุทธ",tm:2},
+{c:"วิทยาศาสตร์และเทคโนโลยี (วิทยาศาสตร์)",n:4,e:"การแข่งขันการแสดงทางวิทยาศาสตร์ (Science Show)",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 1 ชั้นบน (ห้องกีฬา / ห้องแรกติดบันได)",tm:2},
+{c:"วิทยาศาสตร์และเทคโนโลยี (วิทยาศาสตร์)",n:5,e:"การประกวดผลงานสิ่งประดิษฐ์ทางวิทยาศาสตร์",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคารหลังห้องประชุมวิถีพุทธ",tm:2},
+
+{c:"สังคมศึกษา ศาสนาและวัฒนธรรม",n:1,e:"เพลงคุณธรรม",lv:"ป.1-ป.3",d:"3 ก.ย. 2569",t:"13:00 - 16:00 น.",p:"อาคาร 2 ชั้นล่าง (ห้องอนุบาล 2 เดิม)",tm:2},
+{c:"สังคมศึกษา ศาสนาและวัฒนธรรม",n:2,e:"เพลงคุณธรรม",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"13:00 - 16:00 น.",p:"อาคาร 2 ชั้นล่าง (ห้องอนุบาล 2 เดิม)",tm:4},
+{c:"สังคมศึกษา ศาสนาและวัฒนธรรม",n:4,e:"โครงงานคุณธรรม",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 2 ชั้นล่าง (ห้องอนุบาล 1 เดิม)",tm:2},
+{c:"สังคมศึกษา ศาสนาและวัฒนธรรม",n:7,e:"มารยาทไทย",lv:"ป.1-ป.3",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 2 ชั้นล่าง (ห้องอนุบาล 1 เดิม)",tm:5},
+{c:"สังคมศึกษา ศาสนาและวัฒนธรรม",n:8,e:"มารยาทไทย",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 2 ชั้นล่าง (ห้องอนุบาล 1 เดิม)",tm:4},
+
+{c:"ภาษาต่างประเทศ",n:1,e:"การแข่งขันพูดภาษาอังกฤษ (Impromptu Speech)",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นล่าง (ห้องเรียน ป.1/1)",tm:4},
+{c:"ภาษาต่างประเทศ",n:2,e:"การแข่งขันการเล่านิทาน (Story Telling)",lv:"ป.1-ป.3",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นล่าง (ห้องเรียน ป.1/1)",tm:5},
+{c:"ภาษาต่างประเทศ",n:3,e:"การแข่งขันการเล่านิทาน (Story Telling)",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นล่าง (ห้องเรียน ป.1/1)",tm:3},
+{c:"ภาษาต่างประเทศ",n:4,e:"การแข่งขัน Spelling Bee",lv:"ป.1-ป.3",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นล่าง (ห้องเรียน ป.1/2)",tm:3},
+{c:"ภาษาต่างประเทศ",n:5,e:"การแข่งขัน Spelling Bee",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นล่าง (ห้องเรียน ป.1/2)",tm:5},
+
+{c:"วิทยาศาสตร์และเทคโนโลยี (คอมพิวเตอร์)",n:1,e:"การแข่งขันการสร้างการ์ตูนด้วยโปรแกรมคอมพิวเตอร์กราฟิก",lv:"ป.1-ป.3",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นล่าง (ห้องคอมพิวเตอร์)",tm:4},
+{c:"วิทยาศาสตร์และเทคโนโลยี (คอมพิวเตอร์)",n:2,e:"การแข่งขันการสร้างการ์ตูนเรื่องสั้น (Comic Strip)",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นล่าง (ห้องคอมพิวเตอร์)",tm:4},
+{c:"วิทยาศาสตร์และเทคโนโลยี (คอมพิวเตอร์)",n:3,e:"การแข่งขันการสร้างเกมสร้างสรรค์จากคอมพิวเตอร์",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นล่าง (ห้องคอมพิวเตอร์)",tm:2},
+{c:"วิทยาศาสตร์และเทคโนโลยี (คอมพิวเตอร์)",n:4,e:"การแข่งขันการใช้โปรแกรมนำเสนอ (Presentation)",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 4 ชั้นล่าง (ห้องคอมพิวเตอร์)",tm:2},
+
+{c:"นักบินน้อย",n:1,e:"เครื่องร่อนแบบเดินตาม",lv:"ป.1-ป.3",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หอประชุม โรงเรียนนาสวรรค์พิทยาคม",tm:2},
+{c:"นักบินน้อย",n:2,e:"การแข่งขันเครื่องร่อน ประเภทร่อนนานยิงยาง",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หอประชุม โรงเรียนนาสวรรค์พิทยาคม",tm:3},
+{c:"นักบินน้อย",n:3,e:"การแข่งขันเครื่องร่อน ประเภทร่อนนานปล่อยด้วยมือ",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หอประชุม โรงเรียนนาสวรรค์พิทยาคม",tm:3},
+
+{c:"ปฐมวัย",n:2,e:"การสร้างภาพด้วยการฉีก ตัด ปะ กระดาษ",lv:"ปฐมวัย",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคารเรียนอนุบาล (ห้องอนุบาล 2)",tm:8},
+{c:"ปฐมวัย",n:3,e:"โครงงานปฐมวัย",lv:"ปฐมวัย",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคารเรียนอนุบาล (ห้องอนุบาล 2)",tm:2},
+{c:"ปฐมวัย",n:4,e:"เกมพัฒนาทักษะ",lv:"ปฐมวัย",d:"4 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคารเรียนอนุบาล (ห้องอนุบาล 3)",tm:5},
+{c:"ปฐมวัย",n:5,e:"การเล่านิทาน",lv:"ปฐมวัย",d:"3 ก.ย. 2569",t:"13:00 - 16:00 น.",p:"อาคารเรียนอนุบาล (ห้องอนุบาล 3)",tm:7},
+
+{c:"สุขศึกษาและพลศึกษา",n:1,e:"แอโรบิค",lv:"ป.1-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"โดมสายใยรัก",tm:2},
+{c:"สุขศึกษาและพลศึกษา",n:2,e:"เดาะตะกร้อ",lv:"ป.4-ป.6 (ชาย)",d:"4 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"โดมสายใยรัก",tm:8},
+{c:"สุขศึกษาและพลศึกษา",n:4,e:"เดาะบอล",lv:"ป.4-ป.6 (ชาย)",d:"4 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"โดมสายใยรัก",tm:8},
+{c:"สุขศึกษาและพลศึกษา",n:5,e:"อันเดอร์วอลเลย์บอล",lv:"ป.4-ป.6 (ทีมชาย)",d:"4 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"โดมสายใยรัก",tm:4},
+{c:"สุขศึกษาและพลศึกษา",n:6,e:"ตอบปัญหาสุขศึกษาและพลศึกษา",lv:"ป.1-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 1 ชั้นบน (ห้องเรียน ป.6/2)",tm:8},
+{c:"สุขศึกษาและพลศึกษา",n:7,e:"เดาะตะกร้อ",lv:"ป.4-ป.6 (หญิง)",d:"4 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"โดมสายใยรัก",tm:3},
+{c:"สุขศึกษาและพลศึกษา",n:8,e:"อันเดอร์วอลเลย์บอล",lv:"ป.4-ป.6 (ทีมหญิง)",d:"4 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"โดมสายใยรัก",tm:3},
+{c:"สุขศึกษาและพลศึกษา",n:9,e:"เดาะบอล",lv:"ป.4-ป.6 (หญิง)",d:"4 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"โดมสายใยรัก",tm:2},
+
+{c:"ศิลปะ (สาระทัศนศิลป์)",n:2,e:"การแข่งขันจิตรกรรมเทคนิคผสม Mixed Media",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"13:00 - 16:00 น.",p:"อาคาร 2 ชั้นล่าง (ห้องประชาธิปไตย)",tm:2},
+{c:"ศิลปะ (สาระทัศนศิลป์)",n:3,e:"การแข่งขันวาดภาพระบายสี",lv:"ป.1-ป.3",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 2 ชั้นล่าง (ห้องประชาธิปไตย)",tm:5},
+{c:"ศิลปะ (สาระทัศนศิลป์)",n:4,e:"การแข่งขันวาดภาพระบายสี",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"13:00 - 16:00 น.",p:"อาคาร 2 ชั้นล่าง (ห้องประชาธิปไตย)",tm:7},
+{c:"ศิลปะ (สาระทัศนศิลป์)",n:7,e:"การแข่งขันประติมากรรม",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"13:00 - 16:00 น.",p:"อาคาร 4 ชั้นบน (ห้องเรียน ป.3/1)",tm:2},
+{c:"ศิลปะ (สาระทัศนศิลป์)",n:8,e:"การออกแบบร่าง (Sketch Design)",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"13:00 - 16:00 น.",p:"อาคาร 4 ชั้นบน (ห้องเรียน ป.3/2)",tm:2},
+
+{c:"ศิลปะ (สาระดนตรี)",n:3,e:"การแข่งขันขับร้องเพลงไทยลูกทุ่ง ชาย",lv:"ป.1-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หอประชุม (เวทีกลาง)",tm:7},
+{c:"ศิลปะ (สาระดนตรี)",n:4,e:"การแข่งขันขับร้องเพลงไทยลูกทุ่ง หญิง",lv:"ป.1-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หอประชุม (เวทีกลาง)",tm:6},
+{c:"ศิลปะ (สาระดนตรี)",n:5,e:"การแข่งขันขับร้องเพลงไทยลูกกรุง ชาย",lv:"ป.1-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หอประชุม (เวทีกลาง)",tm:3},
+{c:"ศิลปะ (สาระดนตรี)",n:6,e:"การแข่งขันขับร้องเพลงไทยลูกกรุง หญิง",lv:"ป.1-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หอประชุม (เวทีกลาง)",tm:7},
+{c:"ศิลปะ (สาระดนตรี)",n:7,e:"การแข่งขันขับร้องเพลงสากล ชาย",lv:"ป.1-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หอประชุม (เวทีกลาง)",tm:2},
+{c:"ศิลปะ (สาระดนตรี)",n:8,e:"การแข่งขันขับร้องเพลงสากล หญิง",lv:"ป.1-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หอประชุม (เวทีกลาง)",tm:3},
+{c:"ศิลปะ (สาระดนตรี)",n:9,e:"การแข่งขันขับร้องเพลงพระราชนิพนธ์ ชาย",lv:"ป.1-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หอประชุม (เวทีกลาง)",tm:4},
+{c:"ศิลปะ (สาระดนตรี)",n:10,e:"การแข่งขันขับร้องเพลงพระราชนิพนธ์ หญิง",lv:"ป.1-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หอประชุม (เวทีกลาง)",tm:6},
+
+{c:"การงานอาชีพ",n:3,e:"การประกวดโครงงานอาชีพ",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หน้าอาคาร 3 (ลานด้านหน้า)",tm:2},
+{c:"การงานอาชีพ",n:4,e:"การประกวดแปรรูปอาหาร",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หน้าอาคาร 3 (ลานด้านหน้า)",tm:2},
+
+{c:"กิจกรรมพัฒนาผู้เรียน",n:1,e:"การผูกเงื่อน เดินทรงตัวและโยนบอล",lv:"ป.1-ป.3",d:"4 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หน้าอาคาร 3 (ลานด้านหน้า)",tm:7},
+{c:"กิจกรรมพัฒนาผู้เรียน",n:6,e:"การแข่งขันการทำหนังสือเล่มเล็ก",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 15:00 น.",p:"อาคาร 3 (ห้องสมุด)",tm:2},
+{c:"กิจกรรมพัฒนาผู้เรียน",n:7,e:"การแข่งขันยุวบรรณารักษ์ส่งเสริมการอ่าน",lv:"ป.4-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 3 (ห้องสมุด)",tm:2},
+
+{c:"ศิลปวัฒนธรรมอีสาน",n:2,e:"เดี่ยวพิณ",lv:"ป.1-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หอประชุม (เวทีกลาง)",tm:2},
+
+{c:"การศึกษาพิเศษ (โรงเรียนเรียนรวม)",n:2,e:"การแข่งขันการวาดภาพระบายสี (บกพร่องทางการเรียนรู้)",lv:"ป.1-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"อาคาร 2 ชั้นล่าง (ห้องประชาธิปไตย)",tm:3},
+{c:"การศึกษาพิเศษ (โรงเรียนเรียนรวม)",n:5,e:"การประกวดการขับร้องเพลงไทยลูกทุ่ง (บกพร่องทางการเรียนรู้)",lv:"ป.1-ป.6",d:"3 ก.ย. 2569",t:"09:00 - 12:00 น.",p:"หอประชุม (เวทีกลาง)",tm:4},
+];
+
+// group by category, preserving first-appearance order
+const groups = [];
+const groupIndex = {};
+DATA.forEach(row=>{
+  if(!(row.c in groupIndex)){
+    groupIndex[row.c] = groups.length;
+    groups.push({name:row.c, rows:[]});
+  }
+  groups[groupIndex[row.c]].rows.push(row);
+});
+
+function render(filterText){
+  const wrap = document.getElementById('categories');
+  wrap.innerHTML = '';
+  const q = (filterText||'').trim().toLowerCase();
+
+  let totalEvents = 0, totalTeams = 0, shownCats = 0;
+
+  groups.forEach((g, gi)=>{
+    const rows = g.rows.filter(r=>{
+      if(!q) return true;
+      return (r.e+' '+r.lv+' '+r.p+' '+g.name).toLowerCase().includes(q);
+    });
+    if(rows.length===0) return;
+    shownCats++;
+
+    const catTeams = rows.reduce((s,r)=>s+r.tm,0);
+    totalEvents += rows.length;
+    totalTeams += catTeams;
+
+    const section = document.createElement('div');
+    section.className = 'category';
+    section.innerHTML = `
+      <div class="category-head" data-idx="${gi}">
+        <span class="chevron">▼</span>
+        <h3>หมวด${g.name}</h3>
+        <span class="badge">${rows.length} รายการ · ${catTeams} ทีม</span>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>รายการแข่งขัน</th>
+              <th>วันที่</th>
+              <th>เวลา</th>
+              <th>สถานที่</th>
+              <th>ทีม</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r=>`
+              <tr>
+                <td class="num">${r.n}</td>
+                <td class="event">${r.e}<br><span class="level">${r.lv}</span></td>
+                <td class="when"><span class="date">${r.d}</span></td>
+                <td class="when">${r.t}</td>
+                <td class="place">${r.p}</td>
+                <td class="teams"><span class="teamchip">${r.tm} ทีม</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    wrap.appendChild(section);
+  });
+
+  document.getElementById('summaryBar').innerHTML = `
+    <div class="stat"><b>${shownCats}</b>หมวดหมู่</div>
+    <div class="stat"><b>${totalEvents}</b>รายการแข่งขัน</div>
+    <div class="stat"><b>${totalTeams}</b>ทีมที่เข้าร่วม</div>
+    <div class="stat"><b>3–4 ก.ย. 2569</b>วันแข่งขัน</div>
+  `;
+
+  document.querySelectorAll('.category-head').forEach(h=>{
+    h.addEventListener('click', ()=>{
+      h.closest('.category').classList.toggle('collapsed');
+    });
+  });
+}
+
+document.getElementById('searchBox').addEventListener('input', e=>render(e.target.value));
+
+let expanded = true;
+document.getElementById('expandAllBtn').addEventListener('click', ()=>{
+  expanded = !expanded;
+  document.querySelectorAll('.category').forEach(c=>c.classList.toggle('collapsed', !expanded));
+  document.getElementById('expandAllBtn').textContent = expanded ? 'ยุบทั้งหมด' : 'ขยายทั้งหมด';
+});
+
+render('');
+</script>
+</body>
+</html>
